@@ -36,6 +36,9 @@ require "paq"
 	"williamboman/mason.nvim",
 	"williamboman/mason-lspconfig.nvim",
 
+	--Java LSP dedicado (jdtls)
+	"mfussenegger/nvim-jdtls",
+
 	--Autocompletado
 	"hrsh7th/nvim-cmp",
 	"hrsh7th/cmp-nvim-lsp",
@@ -63,7 +66,7 @@ require "paq"
 
 	--terminal flotante
 	"TheLazyCat00/runner-nvim",
-	
+
 	-- Dependencia para la UI de Minty
 	"nvzone/volt",
 
@@ -89,4 +92,5 @@ require("plugins.indconfg.undoglow")
 require("plugins.indconfg.runner")
 require("plugins.indconfg.seeker")
 require("plugins.indconfg.biscuits")
+require("plugins.indconfg.java")
 require("smear_cursor").setup()

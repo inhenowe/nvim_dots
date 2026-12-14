@@ -12,13 +12,13 @@ local capabilities = ok_cmp_lsp
 
 local on_attach = function(_, bufnr)
 	local opts = { buffer = bufnr, silent = true }
-	vim.keymap.set("n", "gd",         vim.lsp.buf.definition,  vim.tbl_extend("force", opts, { desc = "Ir a definición" }))
-	vim.keymap.set("n", "gr",         vim.lsp.buf.references,   vim.tbl_extend("force", opts, { desc = "Referencias" }))
-	vim.keymap.set("n", "K",          vim.lsp.buf.hover,        vim.tbl_extend("force", opts, { desc = "Hover" }))
-	vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename,       vim.tbl_extend("force", opts, { desc = "Renombrar" }))
+	vim.keymap.set("n", "gd",		 vim.lsp.buf.definition,  vim.tbl_extend("force", opts, { desc = "Ir a definición" }))
+	vim.keymap.set("n", "gr",		 vim.lsp.buf.references,   vim.tbl_extend("force", opts, { desc = "Referencias" }))
+	vim.keymap.set("n", "K",		  vim.lsp.buf.hover,		vim.tbl_extend("force", opts, { desc = "Hover" }))
+	vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename,	   vim.tbl_extend("force", opts, { desc = "Renombrar" }))
 	vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action,  vim.tbl_extend("force", opts, { desc = "Code actions" }))
-	vim.keymap.set("n", "[d",         function() vim.diagnostic.jump({ count = -1 }) end, vim.tbl_extend("force", opts, { desc = "Diagnóstico anterior" }))
-	vim.keymap.set("n", "]d",         function() vim.diagnostic.jump({ count =  1 }) end, vim.tbl_extend("force", opts, { desc = "Diagnóstico siguiente" }))
+	vim.keymap.set("n", "[d",		 function() vim.diagnostic.jump({ count = -1 }) end, vim.tbl_extend("force", opts, { desc = "Diagnóstico anterior" }))
+	vim.keymap.set("n", "]d",		 function() vim.diagnostic.jump({ count =  1 }) end, vim.tbl_extend("force", opts, { desc = "Diagnóstico siguiente" }))
 end
 
 local ok_lspconfig = pcall(require, "lspconfig")
@@ -28,11 +28,20 @@ if ok_lspconfig then
 		automatic_installation = true,
 		handlers = {
 			function(server_name)
+				-- jdtls se gestiona exclusivamente por nvim-jdtls, no aquí
+				if server_name == "jdtls" then return end
 				require("lspconfig")[server_name].setup({
 					capabilities = capabilities,
 					on_attach = on_attach,
 				})
 			end,
+			["qmlls"] = function ()
+			require("lspconfig").qmlls.setup({
+				capabilities = capabilities,
+				on_attach = on_attach,
+				cmd = { "qmlls" }, -- Volvemos al comando limpio
+			})
+		end,
 		},
 	})
 end
@@ -59,11 +68,11 @@ cmp.setup({
 	},
 	window = {
 		completion = cmp.config.window.bordered({ border = "rounded" }),
-    	documentation = cmp.config.window.bordered({ border = "rounded" }),
+		documentation = cmp.config.window.bordered({ border = "rounded" }),
   	},
 	mapping = cmp.mapping.preset.insert({
 		["<C-Space>"] = cmp.mapping.complete(),
-		["<CR>"]      = cmp.mapping.confirm({ select = true }),
+		["<CR>"]	  = cmp.mapping.confirm({ select = true }),
 		["<Tab>"] = cmp.mapping(function(fallback)
 			if cmp.visible() then
 				cmp.select_next_item()
